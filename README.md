@@ -17,7 +17,7 @@ Se realizaron las siguientes correcciones:
 
 2. **Corrección de sintaxis**
 
-   * Se corrigieron errores de paréntesis en `http.createServer` y en `server.listen`.
+   * Se corrigieron errores de paréntesis en `http.createServer` y en `server.listen`, ya que no tenían un parentesis de cierre de la función.
 
 3. **Corrección de encoding en `/info`**
 
@@ -25,11 +25,13 @@ Se realizaron las siguientes correcciones:
 
 4. **Respuesta en formato JSON en `/info`**
 
-   * Se modificó la ruta para devolver un objeto JSON en lugar de texto plano.
+   * Se modificó la ruta para devolver un objeto JSON en lugar de texto plano usando JSON.stringify para futuros cambios.
 
 5. **Lectura asíncrona en `/api/student`**
 
-   * Se implementó `fs.readFile` con `await` para leer el archivo `datos.json`.
+   - Se implementó `fs.readFile` con `await` para resolver correctamente la promesa que devuelve la función.
+   - Sin `await`, el servidor intentaba enviar una promesa en lugar del contenido del archivo, lo que impedía obtener los datos reales.
+
 
 6. **Creación de archivo `datos.json`**
 
@@ -37,7 +39,8 @@ Se realizaron las siguientes correcciones:
 
 7. **Corrección del manejo del JSON**
 
-   * Se evitó el uso innecesario de `JSON.stringify` sobre datos que ya estaban en formato JSON.
+   - Se eliminó el uso innecesario de `JSON.stringify` sobre el contenido leído.
+   - Esto era incorrecto porque `fs.readFile` con `"utf-8"` ya devuelve una cadena en formato JSON, y volver a convertirla generaba una estructura inválida (JSON doblemente serializado).
 
 ---
 
