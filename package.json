@@ -1,0 +1,21 @@
+{
+  "name": "lab6nodejs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "servidor-malo.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JosekingUVG/lab6Nodejs.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/JosekingUVG/lab6Nodejs/issues"
+  },
+  "homepage": "https://github.com/JosekingUVG/lab6Nodejs#readme"
+}
